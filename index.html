@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="robots" content="noindex, nofollow" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Casa Azul · Fontainebleau</title>
+  <meta name="description" content="Casa Azul, street food mexicaine à Fontainebleau : la carte, les horaires et votre sélection de plats." />
+  <meta name="theme-color" content="#1F5BC6" />
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="icon" href="assets/icon-192.png" />
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png" />
+  <!-- iPhone / iPad : app plein écran une fois ajoutée à l'écran d'accueil -->
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-title" content="Casa Azul" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <link rel="preload" href="fonts/permanent-marker.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div style="position:fixed;left:8px;bottom:calc(72px + env(safe-area-inset-bottom));z-index:60;background:#121110;color:#fff;font:700 11px/1 'DM Sans',system-ui,sans-serif;padding:5px 9px;border-radius:99px;opacity:.85;pointer-events:none">DÉMO · commandes fictives</div>
+  <header class="topbar">
+    <a href="#accueil" class="topbar-logo" aria-label="Casa Azul — accueil"><img src="assets/logo-blanc.png" alt="Casa Azul" /></a>
+    <span id="status-pill" class="pill"></span>
+    <button id="lang" class="lang" type="button" aria-label="Changer de langue">EN</button>
+  </header>
+
+  <main id="view" tabindex="-1"></main>
+
+  <nav class="tabbar" aria-label="Navigation principale">
+    <a href="#accueil" data-tab="accueil"><svg viewBox="0 0 24 24"><path d="M3 11 12 3l9 8v10h-6v-6H9v6H3z"/></svg><span data-i18n="tab_home"></span></a>
+    <a href="#carte" data-tab="carte"><svg viewBox="0 0 24 24"><path d="M5 3h11l3 3v15H5zM8 9h8M8 13h8M8 17h5"/></svg><span data-i18n="tab_menu"></span></a>
+    <a href="#commande" data-tab="commande"><svg viewBox="0 0 24 24"><path d="M4 5h2l2 11h10l2-8H7M9 20.5a1 1 0 1 0 0 .01M17 20.5a1 1 0 1 0 0 .01"/></svg><span data-i18n="tab_order"></span><b id="cart-count" class="badge" hidden></b></a>
+    <a href="#infos" data-tab="infos"><svg viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21zM12 12a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5z"/></svg><span data-i18n="tab_info"></span></a>
+  </nav>
+
+  <div id="sheet-root"></div>
+  <div id="toast" role="status" aria-live="polite"></div>
+
+  <script src="demo/client.js"></script>
+  <script src="vendor/supabase.js"></script>
+  <script src="config.js"></script>
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

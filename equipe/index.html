@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="robots" content="noindex, nofollow" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="robots" content="noindex" />
+  <title>Casa Azul · Équipe</title>
+  <meta name="theme-color" content="#1F5BC6" />
+  <link rel="icon" href="icon-192.png" />
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="apple-touch-icon" href="apple-touch-icon.png" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <link rel="stylesheet" href="../styles.css" />
+  <style>
+    body { padding-bottom: 0; }
+    .staff-top { position: sticky; top: 0; z-index: 20; display: flex; align-items: center; gap: 12px; flex-wrap: wrap;
+      padding: 10px 16px; background: var(--brand); color: #fff; border-bottom: 2px solid #121110; }
+    .staff-top img { height: 38px; }
+    .staff-top h1 { margin: 0; font-family: var(--hand); font-weight: 400; font-size: 22px; text-transform: uppercase; }
+    .staff-top .sp { flex: 1; }
+    .tog { display: inline-flex; align-items: center; gap: 6px; font-weight: 700; font-size: 14px; }
+    .tog input { width: 18px; height: 18px; accent-color: #121110; }
+    .ghost { border: 2px solid #fff; background: transparent; color: #fff; border-radius: 99px; padding: 5px 12px; font-weight: 700; }
+    .wrap { max-width: 1400px; margin: 0 auto; padding: 16px; }
+    .tabs { display: flex; gap: 8px; margin-bottom: 16px; flex-wrap: wrap; }
+    .board { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; align-items: start; }
+    @media (max-width: 900px) { .board { grid-template-columns: 1fr; } }
+    .col h2 { font-family: var(--hand); font-weight: 400; text-transform: uppercase; font-size: 22px; margin: 0 0 10px;
+      border-left: 4px solid var(--ink); padding-left: 10px; display: flex; justify-content: space-between; }
+    .col h2 .n { font-family: var(--sans); font-weight: 700; font-size: 16px; background: var(--ink); color: var(--paper); border-radius: 99px; padding: 0 10px; }
+    .ord { background: var(--card); border: 2px solid var(--ink); border-radius: var(--radius); padding: 14px; margin-bottom: 12px; }
+    .ord.new { border-color: var(--brand); box-shadow: 0 0 0 3px var(--brand); }
+    .ord.flash { animation: flash 1s ease-in-out 4; }
+    @keyframes flash { 50% { background: var(--brand-soft); } }
+    .ord-head { display: flex; align-items: baseline; gap: 10px; }
+    .ord-table { font-family: var(--hand); font-size: 34px; line-height: 1; }
+    .ord-meta { margin-left: auto; text-align: right; font-size: 13px; color: var(--muted); }
+    .ord-meta b { color: var(--ink); font-size: 15px; }
+    .ord ul { list-style: none; padding: 0; margin: 10px 0; }
+    .ord li { padding: 6px 0; border-top: 1px dashed var(--line); }
+    .ord li b { font-size: 17px; }
+    .ord li small { display: block; color: var(--muted); padding-left: 22px; }
+    .ord li .note { color: var(--ink); font-weight: 700; }
+    .allerg { background: #FDE2E1; color: #7A1410; border: 2px solid #B3261E; border-radius: 10px; padding: 8px 10px; font-weight: 700; margin: 8px 0; }
+    .ord-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+    .ord-actions .btn { min-height: 42px; flex: 1 1 auto; }
+    .printed { font-size: 12px; color: var(--muted); }
+    .login { max-width: 380px; margin: 60px auto; }
+    .items-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 10px; }
+    .item-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 10px 14px; }
+    .item-row.off { opacity: .6; }
+    .item-row .btn { min-height: 38px; padding: 0 12px; font-size: 14px; }
+    .qr-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 14px; }
+    .qr-card { background: #fff; color: #121110; border: 2px solid #121110; border-radius: 14px; padding: 14px; text-align: center; break-inside: avoid; }
+    .qr-card .logo { background: var(--brand); border-radius: 8px; padding: 6px; display: inline-block; }
+    .qr-card .logo img { height: 34px; }
+    .qr-card .tn { font-family: var(--hand); font-size: 30px; margin: 6px 0 2px; }
+    .qr-card svg { width: 100%; max-width: 180px; height: auto; display: block; margin: 0 auto; }
+    .qr-card p { margin: 4px 0 0; font-weight: 700; }
+    .qr-card .link { font-size: 12px; }
+    .empty-col { color: var(--muted); font-size: 14px; padding: 12px; border: 2px dashed var(--line); border-radius: var(--radius); text-align: center; }
+
+    /* Bon de commande — ticket 80 mm pour imprimante thermique (ou A4 classique) */
+    #print-area { display: none; }
+    @media print {
+      body { background: #fff; color: #000; }
+      body > *:not(#print-area) { display: none !important; }
+      #print-area { display: block; font: 13px/1.35 'DM Sans', Arial, sans-serif; }
+      #print-area.bon { width: 74mm; }
+    }
+    .bon h1 { font-size: 30px; margin: 0; text-align: center; letter-spacing: .02em; }
+    .bon .c { text-align: center; }
+    .bon hr { border: 0; border-top: 1px dashed #000; margin: 6px 0; }
+    .bon .l { display: flex; gap: 6px; font-size: 16px; font-weight: 700; margin-top: 4px; }
+    .bon .l span:first-child { flex: none; }
+    .bon .o { padding-left: 22px; font-size: 13px; }
+    .bon .al { border: 2px solid #000; padding: 4px 6px; font-weight: 700; margin-top: 6px; }
+    #print-area.qr-sheet { grid-template-columns: 1fr 1fr; gap: 8mm; }
+    @media print { #print-area.qr-sheet { display: grid; } #print-area.qr-sheet .qr-card { padding: 8mm; } }
+  </style>
+</head>
+<body>
+  <div style="position:fixed;left:8px;bottom:8px;z-index:60;background:#121110;color:#fff;font:700 11px/1 'DM Sans',system-ui,sans-serif;padding:5px 9px;border-radius:99px;opacity:.85;pointer-events:none">DÉMO · commandes fictives</div>
+  <header class="staff-top">
+    <img src="../assets/logo-blanc.png" alt="Casa Azul" />
+    <h1>Salle & cuisine</h1>
+    <span class="sp"></span>
+    <span id="top-controls"></span>
+  </header>
+  <main class="wrap" id="root"><p class="muted">Chargement…</p></main>
+  <div id="print-area"></div>
+  <div id="toast" role="status" aria-live="polite"></div>
+
+  <script src="../demo/client.js"></script>
+  <script src="../vendor/supabase.js"></script>
+  <script src="../vendor/qrcode.js"></script>
+  <script src="../config.js"></script>
+  <script src="../data.js"></script>
+  <script src="equipe.js"></script>
+</body>
+</html>

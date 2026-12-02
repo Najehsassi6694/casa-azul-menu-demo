@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="fr" data-theme="light">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Casa Azul · Démo commande à table</title>
+  <meta name="theme-color" content="#1F5BC6" />
+  <link rel="icon" href="assets/icon-192.png" />
+  <link rel="stylesheet" href="styles.css" />
+  <style>
+    body { padding: 0; background: #EEF2FA; }
+    .pres-top { background: #1F5BC6; color: #fff; border-bottom: 2px solid #121110; padding: 14px 20px; display: flex; gap: 16px; align-items: center; flex-wrap: wrap; }
+    .pres-top img { height: 44px; }
+    .pres-top h1 { margin: 0; font-family: var(--hand); font-weight: 400; text-transform: uppercase; font-size: clamp(20px, 3vw, 30px); line-height: 1.1; }
+    .pres-top p { margin: 2px 0 0; opacity: .9; font-size: 14px; }
+    .pres-top .sp { flex: 1; }
+    .ghost { border: 2px solid #fff; background: transparent; color: #fff; border-radius: 99px; padding: 7px 14px; font-weight: 700; text-decoration: none; font-size: 14px; }
+    .steps { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; padding: 14px 16px 0; margin: 0; list-style: none; counter-reset: s; }
+    .steps li { background: #fff; border: 2px solid #121110; border-radius: 99px; padding: 6px 14px 6px 6px; font-weight: 700; font-size: 14px; display: flex; gap: 8px; align-items: center; }
+    .steps li::before { counter-increment: s; content: counter(s); background: #1F5BC6; color: #fff; border-radius: 99px; width: 24px; height: 24px; display: grid; place-items: center; font-size: 13px; }
+    .stage { display: grid; grid-template-columns: auto 1fr; gap: 28px; align-items: start; max-width: 1500px; margin: 0 auto; padding: 20px; }
+    @media (max-width: 1000px) { .stage { grid-template-columns: 1fr; justify-items: center; } }
+    .label { font-family: var(--hand); text-transform: uppercase; font-size: 20px; margin: 0 0 8px; display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+    .label select { font: 700 14px var(--sans); border: 2px solid #121110; border-radius: 99px; padding: 4px 10px; background: #fff; }
+    .phone { width: 390px; height: 800px; max-width: calc(100vw - 32px); border: 12px solid #121110; border-radius: 44px; overflow: hidden; background: #fff; box-shadow: 0 24px 60px -20px rgba(18,17,16,.5); }
+    .tablet { width: 100%; min-width: 0; height: 800px; border: 12px solid #121110; border-radius: 26px; overflow: hidden; background: #fff; box-shadow: 0 24px 60px -20px rgba(18,17,16,.5); }
+    @media (max-width: 1000px) { .tablet { width: calc(100vw - 32px); } }
+    iframe { width: 100%; height: 100%; border: 0; display: block; }
+    .note { max-width: 1500px; margin: 0 auto 30px; padding: 0 20px; color: #4a4f5c; font-size: 14px; }
+    #loading { position: fixed; inset: 0; background: rgba(238,242,250,.94); display: grid; place-items: center; z-index: 50; font-weight: 700; text-align: center; padding: 20px; }
+  </style>
+</head>
+<body>
+  <header class="pres-top">
+    <img src="assets/logo-blanc.png" alt="Casa Azul" />
+    <div><h1>Commande à table — démonstration</h1><p>Le client commande depuis son téléphone, l'équipe reçoit la commande en direct.</p></div>
+    <span class="sp"></span>
+    <a class="ghost" href="./" target="_blank" rel="noopener">App client seule ↗</a>
+    <a class="ghost" href="./equipe/" target="_blank" rel="noopener">App équipe seule ↗</a>
+    <button class="ghost" id="reset" type="button">↺ Réinitialiser la démo</button>
+  </header>
+
+  <ol class="steps">
+    <li>Côté client : choisir des plats</li>
+    <li>« Ma commande » › Envoyer la commande en cuisine</li>
+    <li>Côté équipe : 🔔 la commande arrive › Bon cuisine › En préparation › Servie</li>
+    <li>Le client voit le statut changer</li>
+  </ol>
+
+  <main class="stage">
+    <section>
+      <p class="label">📱 Client —
+        <select id="table" aria-label="Table du client">
+          <option value="1">Table 1</option><option value="2">Table 2</option><option value="3" selected>Table 3</option><option value="4">Table 4</option>
+          <option value="5">Table 5</option><option value="6">Table 6</option><option value="7">Table 7</option><option value="8">Table 8</option>
+        </select>
+      </p>
+      <div class="phone"><iframe id="client" title="App client Casa Azul" allow="autoplay; clipboard-write"></iframe></div>
+    </section>
+    <section style="width:100%;min-width:0">
+      <p class="label">🧑‍🍳 Équipe — salle & cuisine <span class="small" style="font-family:var(--sans);text-transform:none;font-size:13px">(cliquez une fois dans cet écran pour activer le son)</span></p>
+      <div class="tablet"><iframe id="staff" title="App équipe Casa Azul" allow="autoplay"></iframe></div>
+    </section>
+  </main>
+  <p class="note">Démonstration : maquette réalisée pour Casa Azul, commandes fictives. La base de données tourne dans ce navigateur (rien n'est envoyé au restaurant).
+    En production, le client scanne le QR code de sa table avec son propre téléphone et la commande arrive sur la tablette du restaurant.</p>
+  <div id="loading">Préparation de la démo…<br><span class="small muted">La base de données démarre dans votre navigateur (quelques secondes la première fois).</span></div>
+
+  <script src="demo/client.js"></script>
+  <script>
+    const tableSel = document.getElementById('table');
+    const loadClient = () => {
+      const n = tableSel.value;
+      try { localStorage.removeItem('casa-azul:table'); } catch { /* ignoré */ }
+      document.getElementById('client').src = `./?t=${n}&k=DEMO${n.padStart(2, '0')}#carte`;
+    };
+    tableSel.addEventListener('change', loadClient);
+    document.getElementById('reset').addEventListener('click', async () => {
+      if (!confirm('Effacer les commandes de la démo et repartir de zéro ?')) return;
+      document.getElementById('loading').style.display = 'grid';
+      await window.CASA_DEMO.reset();
+    });
+    window.CASA_DEMO.ready().then(() => {
+      document.getElementById('loading').style.display = 'none';
+      loadClient();
+      document.getElementById('staff').src = './equipe/';
+    }).catch((e) => { document.getElementById('loading').textContent = 'La démo n’a pas pu démarrer dans ce navigateur : ' + e.message; });
+  </script>
+</body>
+</html>

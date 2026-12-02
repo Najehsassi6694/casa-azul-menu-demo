@@ -1,0 +1,26 @@
+{
+  "id": "./",
+  "name": "Casa Azul · Fontainebleau",
+  "short_name": "Casa Azul",
+  "description": "La carte de Casa Azul, street food mexicaine à Fontainebleau : choisissez vos plats et commandez depuis votre table.",
+  "lang": "fr",
+  "dir": "ltr",
+  "start_url": "./#accueil",
+  "scope": "./",
+  "display": "standalone",
+  "display_override": ["standalone", "minimal-ui"],
+  "orientation": "portrait",
+  "background_color": "#FFF9EC",
+  "theme_color": "#1F5BC6",
+  "categories": ["food", "lifestyle"],
+  "icons": [
+    { "src": "assets/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "assets/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "assets/maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    { "name": "La carte", "short_name": "Carte", "url": "./#carte", "icons": [{ "src": "assets/icon-192.png", "sizes": "192x192" }] },
+    { "name": "Ma commande", "short_name": "Commande", "url": "./#commande", "icons": [{ "src": "assets/icon-192.png", "sizes": "192x192" }] },
+    { "name": "Horaires et adresse", "short_name": "Infos", "url": "./#infos", "icons": [{ "src": "assets/icon-192.png", "sizes": "192x192" }] }
+  ]
+}
